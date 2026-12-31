@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kejutan Tahun Baru 2027 🤍</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fffbe6;
+      --bg-yellow: #fff5c2;
+      --card-bg: rgba(255, 253, 245, 0.94);
+      --border-yellow: #f7e08a;
+      --gold-text: #d4a017;
+      --gold-dark: #4a3b18;
+      --muted-text: #6e5e36;
+      --btn-yellow: #ffe680;
+      --btn-yellow-hover: #ffdf5e;
+      --btn-border: #f0d060;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: 'Quicksand', system-ui, sans-serif;
+      color: var(--gold-dark);
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 15% 18%, rgba(255, 238, 165, 0.55) 0, transparent 22%),
+        radial-gradient(circle at 85% 12%, rgba(255, 232, 145, 0.5) 0, transparent 20%),
+        radial-gradient(circle at 18% 82%, rgba(255, 235, 155, 0.5) 0, transparent 24%),
+        radial-gradient(circle at 82% 85%, rgba(255, 240, 175, 0.55) 0, transparent 22%);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Decorative floating background layer */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-item {
+      position: absolute;
+      font-size: 20px;
+      opacity: 0.35;
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+
+    .heart-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 99;
+      font-size: 18px;
+      animation: fallHeart linear forwards;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(6deg); }
+    }
+
+    @keyframes fallHeart {
+      0% { transform: translateY(-20px) scale(0.8); opacity: 1; }
+      100% { transform: translateY(105vh) scale(1.2) rotate(25deg); opacity: 0; }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    @keyframes bounceCute {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .screen {
+      display: none;
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    /* Card Style (Screen 1 & Letter Box) */
+    .card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--border-yellow);
+      border-radius: 28px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 12px 32px rgba(212, 160, 23, 0.14);
+    }
+
+    .heading-main {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1.2;
+      margin: 0 0 6px;
+      color: var(--gold-text);
+      letter-spacing: 0.3px;
+    }
+
+    .heading-dark {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 1.25;
+      margin: 6px 0 10px;
+      color: var(--gold-dark);
+    }
+
+    .heading-gold {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 1.25;
+      margin: 6px 0 10px;
+      color: var(--gold-text);
+    }
+
+    .subtitle {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--muted-text);
+      margin: 0 0 16px;
+      line-height: 1.5;
+    }
+
+    .mascot {
+      font-size: 58px;
+      line-height: 1.1;
+      margin: 10px auto 14px;
+      display: inline-block;
+      animation: bounceCute 2.4s ease-in-out infinite;
+    }
+
+    .mascot-group {
+      font-size: 38px;
+      letter-spacing: 2px;
+      margin: 6px auto 14px;
+      animation: bounceCute 2.2s ease-in-out infinite;
+    }
+
+    /* PIN Dots */
+    .dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid #d9b85b;
+      background: transparent;
+      transition: all 0.2s ease;
+    }
+
+    .dot.filled {
+      background: #8c6d23;
+      border-color: #8c6d23;
+      transform: scale(1.12);
+    }
+
+    .dots.shake {
+      animation: shake 0.38s ease;
+    }
+
+    /* Keypad */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+
+    .key-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--gold-dark);
+      background: #ffffff;
+      border: 1.8px solid var(--border-yellow);
+      border-radius: 16px;
+      padding: 13px 0;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #f2d980;
+      transition: all 0.12s ease;
+    }
+
+    .key-btn:active, .key-btn.pressed {
+      background: #fff2b2;
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #f2d980;
+    }
+
+    .key-zero {
+      grid-column: 2;
+    }
+
+    .key-action {
+      font-size: 15px;
+      background: #fffaf0;
+      color: var(--muted-text);
+    }
+
+    .clue {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #9e8a52;
+      margin: 8px 0 0;
+    }
+
+    .error-msg {
+      font-size: 13px;
+      font-weight: 700;
+      color: #d9534f;
+      min-height: 18px;
+      margin-bottom: 4px;
+    }
+
+    /* Pill Buttons */
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .pill-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15.5px;
+      font-weight: 600;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 2px solid var(--btn-border);
+      background: var(--btn-yellow);
+      color: var(--gold-dark);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(212, 160, 23, 0.2);
+      transition: all 0.18s ease;
+    }
+
+    .pill-btn:hover {
+      background: var(--btn-yellow-hover);
+      transform: translateY(-2px);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pill-btn.secondary {
+      background: #ffffff;
+      border-color: var(--border-yellow);
+      color: var(--muted-text);
+      box-shadow: 0 3px 8px rgba(212, 160, 23, 0.1);
+    }
+
+    /* Scrollable Letter Box */
+    .letter-box {
+      background: var(--card-bg);
+      border: 2.5px solid var(--border-yellow);
+      border-radius: 24px;
+      padding: 20px 18px;
+      max-height: 360px;
+      overflow-y: auto;
+      text-align: left;
+      margin: 14px 0 18px;
+      box-shadow: 0 10px 26px rgba(212, 160, 23, 0.12);
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.75;
+      color: var(--gold-dark);
+    }
+
+    .letter-box p {
+      margin: 0 0 14px;
+    }
+
+    .letter-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .letter-box::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .letter-box::-webkit-scrollbar-track {
+      background: #fff8d6;
+      border-radius: 99px;
+    }
+
+    .letter-box::-webkit-scrollbar-thumb {
+      background: #f0d060;
+      border-radius: 99px;
+    }
+
+    /* Music toggle */
+    .music-toggle {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 50;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1.8px solid var(--border-yellow);
+      background: rgba(255, 253, 245, 0.92);
+      color: var(--gold-dark);
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(212, 160, 23, 0.12);
+    }
+  </style>
+</head>
+<body>
+  <!-- Lagu latar opsional: letakkan file about-you.mp3 di folder yang sama -->
+  <audio id="bgm" src="about-you.mp3" loop preload="auto"></audio>
+  <button id="music-btn" class="music-toggle" onclick="toggleMusic()">🎵 Musik: OFF</button>
+
+  <!-- Floating background ribbons, hearts, sparkles, flowers -->
+  <div class="bg-decor" id="bg-decor"></div>
+
+  <div class="container">
+    <!-- 1. Layar PIN -->
+    <section id="s-pin" class="screen active">
+      <div class="card">
+        <h1 class="heading-main">hallo sayanggg!!</h1>
+        <h2 class="heading-dark" style="font-size:21px;margin-top:0;">ada kejutan nihh 🤍</h2>
+        <p class="subtitle">coba masukin passwordnya duluu hihiii</p>
+        <div class="mascot-group">🐥💛🐥</div>
+
+        <div id="dots" class="dots"></div>
+        <div id="err" class="error-msg"></div>
+
+        <div class="keypad">
+          <button class="key-btn" onclick="pressKey('1', this)">1</button>
+          <button class="key-btn" onclick="pressKey('2', this)">2</button>
+          <button class="key-btn" onclick="pressKey('3', this)">3</button>
+          <button class="key-btn" onclick="pressKey('4', this)">4</button>
+          <button class="key-btn" onclick="pressKey('5', this)">5</button>
+          <button class="key-btn" onclick="pressKey('6', this)">6</button>
+          <button class="key-btn" onclick="pressKey('7', this)">7</button>
+          <button class="key-btn" onclick="pressKey('8', this)">8</button>
+          <button class="key-btn" onclick="pressKey('9', this)">9</button>
+          <button class="key-btn key-action" onclick="clearPin()">C</button>
+          <button class="key-btn key-zero" onclick="pressKey('0', this)">0</button>
+          <button class="key-btn key-action" onclick="backPin()">⌫</button>
+        </div>
+
+        <p class="clue">clue: tanggal spesial kitaa 🤍</p>
+      </div>
+    </section>
+
+    <!-- 2. Berhasil Dibuka -->
+    <section id="s-unlocked" class="screen">
+      <div class="mascot">🥳💛</div>
+      <h2 class="heading-dark">WAAAAA!!<br>berhasil dibukaaa 🥺🤍</h2>
+      <p class="subtitle">ternyata kamu masih inget passwordnya hihii</p>
+      <div class="btn-row">
+        <button class="pill-btn" onclick="go('s-ready')">tap disini sayang 🤍</button>
+      </div>
+    </section>
+
+    <!-- 3. Konfirmasi Siap -->
+    <section id="s-ready" class="screen">
+      <div class="mascot">🐥🥺</div>
+      <h2 class="heading-dark" style="font-size:21px;">sayanggg, udah siap masuk ke tahun yang baru bareng aku??</h2>
+      <div class="btn-row">
+        <button class="pill-btn" onclick="go('s-intro')">OF COURSEEEE!!</button>
+        <button class="pill-btn secondary" id="think-btn" onclick="pikirDulu()">hmm pikir-pikir dulu</button>
+      </div>
+      <p id="think-msg" class="clue" style="margin-top:14px;min-height:18px;"></p>
+    </section>
+
+    <!-- 4. Intro Sebelum Kejutan -->
+    <section id="s-intro" class="screen">
+      <div class="mascot">🛁💛</div>
+      <h2 class="heading-dark">YEAYYYY!!</h2>
+      <p class="subtitle">makasih udah mau buka kejutan kecil dari aku. sekarang siap-siap yaa, ada pesan spesial buat manusia favorit akuuu 🤍</p>
+      <div class="btn-row">
+        <button class="pill-btn" onclick="go('s-hny')">GASSS BUKA!! 🤍</button>
+      </div>
+    </section>
+
+    <!-- 5. Happy New Year 2027! -->
+    <section id="s-hny" class="screen">
+      <div class="mascot">🤭💛</div>
+      <h2 class="heading-gold">HAPPY NEW YEAR 2027!!</h2>
+      <p class="subtitle">new year, new memories, but still the same person i wanna spend my days with. YOUUU!!</p>
+      <div class="btn-row">
+        <button class="pill-btn" onclick="openLetter()">next surprise 🤍</button>
+      </div>
+    </section>
+
+    <!-- 6. Surat Ucapan (Scrollable) -->
+    <section id="s-letter" class="screen">
+      <h2 class="heading-gold" style="margin-bottom:4px;">HAPPY NEW YEAR<br>SAYANGGG!!!</h2>
+      <div id="letter-box" class="letter-box">
+        <p>haiii sayanggg selamat tahun baru yaa!!! akhirnya kita sampai juga di tahun yang baru. sebelum semuanya mulai sibuk lagi, sipa mau nyempetin buat bilang sesuatu ke manusia paling spesial yang sipa punya. iyaaaa, kamu “irqam maulana”😚</p>
+        <p>pertama-tama, makasih banyak ya udah hadir di hidup sipa. makasih udah jadi bagian dari hari-hari sipa, udah mau dengerin cerita random sipa, nemenin sipa, ngadepin sifat sipa yang kadang ngeselin, dan tetep bertahan sama sipa sampai sekarang🥹</p>
+        <p>di tahun yang baru ini sipa punya banyak harapan buat kita. sipa pengen kita jadi lebih dewasa, lebih sabar, lebih terbuka, dan pastinya lebih ngerti satu sama lain.</p>
+        <p>sipa tau hubungan kita nggak selalu mudah. ada hari-hari yang mungkin melelahkan, ada salah paham, ada hal-hal kecil yang kadang bikin kita sama-sama belajar. tapi sipa mau kita selalu punya alasan buat memperbaiki semuanya. bukan tentang siapa yang paling benar, tapi tentang gimana caranya kita tetap saling menilih dan saling menghargai.sipa bersyukur karena kita masih di sini, masih sama-sama berusaha, dan masih memilih satu sama lain.</p>
+        <p>sipa juga berharap semoga tahun ini jadi tahun yang baik buat irqam. semoga semua hal yang lagi irqam perjuangin bisa pelan-pelan tercapai. semoga rezeki irqam di lancarkan, kesehatan di jaga, dan semua doa yang selama ini irqam simpan bisa menemukan jalannya buat terkabul aaamiinn…🤲🏻. jangan terlalu keras sama diri sendiri yaa sayang, irqam juga berhak istirahat dan bahagia.</p>
+        <p>kalau nanti ada hari-hari yang berat, please remember that you are not alone. irqam punya sipa yang siap dengerin cerita sayang, nemenin sayang, dan jadi tempat sayang pulang ketika dunia terasa capek. irqam nggak harus selalu keliatan kuat di depan sipa. kalau capek, cerita aja. kalau sedih, nggak apa-apa buat nangis. sipa pengen irqam jadi diri sendiri saat sama sipa.</p>
+        <p>satu hal lagi yang pengen sipa bilang, semoga di tahun ini kita punya lebih banyak kesempatan buat ketemu, bikin kenangan baru, pergi ke tempat-tempat lucu, foto bareng, ketawa sampai lupa waktu, dan melakukan banyak hal sederhana yang nantinya bakal kita rindukan🥺.</p>
+        <p>thank you for being my favorite person, thank you for making ordinary days feel a little more special. sipa harap irqam nggak pernah ngerasa kalau kehadiran irqam itu biasa aja buat sipa. karena honestly, having you is one of my favorite things in life. 🤍</p>
+        <p>so let’s start this new chapter together, shall we? semoga di 2027 ini kita masih bisa saling menggenggam, saling support, saling sayang, dan menciptakan banyak cerita yang bisa kita kenang nanti. i love u more sayang🤍</p>
+      </div>
+      <div class="btn-row" style="margin-top:0;">
+        <button class="pill-btn" onclick="go('s-end')">next surprise 🤍</button>
+      </div>
+    </section>
+
+    <!-- 7. Penutup / Replay -->
+    <section id="s-end" class="screen">
+      <div class="mascot">🙈💛</div>
+      <h2 class="heading-gold">LET'S MAKE<br>2027 UNFORGETTABLE!!</h2>
+      <p class="subtitle">tahun baru, cerita baru, tapi orang favorit aku tetap kamu. see you in every beautiful moment, sayanggg!! 🤍</p>
+      <p class="subtitle" style="font-weight:700;color:var(--gold-dark);margin-top:8px;">i love you, always. 🤍</p>
+      <div class="btn-row">
+        <button class="pill-btn" onclick="replay()">replay 🤍</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const PIN_BENAR = "260626";
+    let pin = "";
+    const bgm = document.getElementById("bgm");
+    const musicBtn = document.getElementById("music-btn");
+
+    // Populate floating background elements
+    const bgDecor = document.getElementById("bg-decor");
+    const icons = ["🎀", "💛", "🤍", "✨", "🌼", "💫"];
+    for (let i = 0; i < 26; i++) {
+      const el = document.createElement("span");
+      el.className = "bg-item";
+      el.textContent = icons[i % icons.length];
+      el.style.left = Math.random() * 96 + "%";
+      el.style.top = Math.random() * 96 + "%";
+      el.style.fontSize = (16 + Math.random() * 14) + "px";
+      el.style.animationDelay = (Math.random() * 5) + "s";
+      el.style.animationDuration = (5 + Math.random() * 5) + "s";
+      bgDecor.appendChild(el);
+    }
+
+    function spawnHearts(count = 14) {
+      const hearts = ["💛", "🤍", "✨", "💛"];
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement("span");
+        h.className = "heart-burst";
+        h.textContent = hearts[i % hearts.length];
+        h.style.left = Math.random() * 95 + "%";
+        h.style.top = "-24px";
+        h.style.animationDuration = (2.6 + Math.random() * 2.2) + "s";
+        h.style.animationDelay = (Math.random() * 0.6) + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 5200);
+      }
+    }
+
+    function tryPlayMusic() {
+      if (bgm.paused) {
+        bgm.play().then(() => {
+          musicBtn.textContent = "🎵 Musik: ON";
+        }).catch(() => {});
+      }
+    }
+
+    function toggleMusic() {
+      if (bgm.paused) {
+        bgm.play().then(() => {
+          musicBtn.textContent = "🎵 Musik: ON";
+        }).catch(() => {
+          musicBtn.textContent = "🎵 Cek about-you.mp3";
+        });
+      } else {
+        bgm.pause();
+        musicBtn.textContent = "🎵 Musik: OFF";
+      }
+    }
+
+    function renderDots() {
+      const dotsEl = document.getElementById("dots");
+      dotsEl.innerHTML = "";
+      for (let i = 0; i < PIN_BENAR.length; i++) {
+        const d = document.createElement("span");
+        d.className = "dot" + (i < pin.length ? " filled" : "");
+        dotsEl.appendChild(d);
+      }
+    }
+
+    function go(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      spawnHearts(10);
+    }
+
+    function pressKey(digit, btn) {
+      tryPlayMusic();
+      if (pin.length >= PIN_BENAR.length) return;
+      pin += digit;
+      document.getElementById("err").textContent = "";
+      renderDots();
+
+      if (pin.length === PIN_BENAR.length) {
+        if (pin === PIN_BENAR) {
+          spawnHearts(20);
+          setTimeout(() => go("s-unlocked"), 260);
+        } else {
+          const dotsEl = document.getElementById("dots");
+          dotsEl.classList.add("shake");
+          document.getElementById("err").textContent = "upss salah password, coba lagi yaa sayang 🤍";
+          setTimeout(() => {
+            dotsEl.classList.remove("shake");
+            clearPin();
+          }, 450);
+        }
+      }
+    }
+
+    function clearPin() {
+      pin = "";
+      renderDots();
+    }
+
+    function backPin() {
+      pin = pin.slice(0, -1);
+      renderDots();
+    }
+
+    function pikirDulu() {
+      const msg = document.getElementById("think-msg");
+      msg.textContent = "lahh kok mikir-mikir, ayoo pencet OF COURSEEEE dong sayang 😤💛";
+    }
+
+    function openLetter() {
+      document.getElementById("letter-box").scrollTop = 0;
+      go("s-letter");
+    }
+
+    function replay() {
+      pin = "";
+      renderDots();
+      document.getElementById("err").textContent = "";
+      document.getElementById("think-msg").textContent = "";
+      go("s-pin");
+    }
+
+    renderDots();
+  </script>
+</body>
+</html>
